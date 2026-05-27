@@ -1,0 +1,7 @@
+git
+docker
+node
+zsh
+tmux
+claude-code
+aliases

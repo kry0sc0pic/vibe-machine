@@ -1,0 +1,15 @@
+git
+gh
+docker
+node
+python
+bun
+uv
+zsh
+tmux
+claude-code
+opencode
+codex
+aliases
+mcp-linear
+mcp-playwright
