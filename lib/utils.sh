@@ -87,6 +87,19 @@ ensure_gum() {
   has gum && return 0
 
   log_info "Installing gum (TUI toolkit)…"
+
+  if [[ "$PKG_MANAGER" == "apt" ]] && has curl && has gpg; then
+    if sudo mkdir -p /etc/apt/keyrings \
+      && curl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg \
+      && echo "deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *" | sudo tee /etc/apt/sources.list.d/charm.list >/dev/null \
+      && sudo apt-get update -q \
+      && sudo apt-get install -y gum; then
+      log_success "gum installed"
+      return 0
+    fi
+    log_warn "Apt install for gum failed, trying direct binary release"
+  fi
+
   local GUM_VERSION="0.14.5"
   local arch
   arch=$(uname -m)

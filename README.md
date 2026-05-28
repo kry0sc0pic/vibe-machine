@@ -2,7 +2,7 @@
 
 > Modular setup scripts for remote Linux VMs — pick exactly what you need.
 
-Built around **[gum](https://github.com/charmbracelet/gum)** for a beautiful TUI installer. Gum is auto-bootstrapped on first run — no manual prereqs.
+Built around **[gum](https://github.com/charmbracelet/gum)** for a beautiful TUI installer. On apt-based systems, gum is installed from Charm's apt repo before first use; other systems fall back to the release binary.
 
 ---
 
